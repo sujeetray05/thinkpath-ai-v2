@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThinkPath AI — A teacher that understands how you think</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 5.9V17a2 2 0 0 1-2 2h-3.4a2 2 0 0 1-2-2v-2.1C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z"/>
+          <path d="M9 22h6"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <span class="brand-name">ThinkPath <span class="brand-ai">AI</span></span>
+        <span id="header-sub" class="brand-sub">Virtual AI Classroom</span>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <button id="nav-welcome" type="button" class="nav-tab is-active" data-view="welcome">
+        Welcome
+      </button>
+      <button id="nav-classroom" type="button" class="nav-tab" data-view="classroom">
+        Classroom
+      </button>
+      <button id="nav-studio" type="button" class="nav-tab" data-view="studio">
+        Learn with Tiko
+      </button>
+      <button id="nav-journey" type="button" class="nav-tab" data-view="journey">
+        Learning Journey
+      </button>
+    </nav>
+
+    <div class="header-controls">
+      <div id="ai-status-pill" class="status-pill status-neutral" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="ai-status-text">Ready</span>
+      </div>
+
+      <button id="voice-toggle-btn" type="button" class="btn-icon-pill" aria-pressed="false" title="Toggle Tiko voice narration">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <span id="voice-toggle-label">Voice: Off</span>
+      </button>
+
+      <button id="theme-toggle-btn" type="button" class="btn-icon-only" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button id="header-reset-btn" type="button" class="btn btn-secondary btn-sm" hidden>
+        Start New Run
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== WELCOME VIEW ==================== -->
+  <main id="welcome-view" class="welcome-view">
+    <div id="onboarding-banner" class="onboarding-banner" hidden>
+      <div class="onboarding-copy">
+        <strong>Welcome to ThinkPath AI!</strong>
+        <span>Practice Binary Search in the <strong>Classroom</strong>, explore animated lessons in <strong>Learn with Tiko</strong>, and review your <strong>Learning Journey</strong>.</span>
+      </div>
+      <button id="onboarding-dismiss-btn" type="button" class="btn btn-secondary btn-xs">Got it</button>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="hero-pill">✨ Your personal AI reasoning mentor</span>
+        <h1 class="hero-title">
+          A teacher that understands
+          <span class="hero-accent">how you think.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Meet Tiko, your AI mentor who listens to your reasoning, guides your thinking, and helps you discover answers on your own.
+        </p>
+        <div class="hero-actions">
+          <button id="enter-classroom-btn" type="button" class="btn btn-primary btn-lg">
+            Enter Classroom — Test your reasoning →
+          </button>
+          <button id="enter-studio-btn" type="button" class="btn btn-secondary btn-lg">
+            Learn with Tiko — Interactive AI lessons
+          </button>
+          <button id="how-it-works-btn" type="button" class="btn btn-ghost btn-lg">
+            How it works
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-sparkles">
+          <span class="spark-x">×</span>
+          <span class="spark-o">○</span>
+          <span class="spark-star">✦</span>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Cute 3D-style Tiko mascot pointing at Binary Search board -->
+          <svg class="tiko-hero-svg" viewBox="0 0 220 240" role="img" aria-label="Tiko the AI mentor robot">
+            <defs>
+              <linearGradient id="tikoWhite" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#EDE9FE"/>
+              </linearGradient>
+              <linearGradient id="tikoPurple" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#7C3AED" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <ellipse cx="105" cy="224" rx="48" ry="9" fill="#DDD6FE" opacity="0.7"/>
+            <g filter="url(#softDrop)">
+              <!-- Antenna -->
+              <line x1="105" y1="36" x2="105" y2="18" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="105" cy="14" r="7" fill="url(#tikoPurple)"/>
+              <!-- Headphone Band -->
+              <path d="M48 82 C48 34, 162 34, 162 82" fill="none" stroke="url(#tikoPurple)" stroke-width="10" stroke-linecap="round"/>
+              <rect x="34" y="68" width="20" height="36" rx="10" fill="url(#tikoPurple)"/>
+              <rect x="156" y="68" width="20" height="36" rx="10" fill="url(#tikoPurple)"/>
+              <!-- Head -->
+              <rect x="48" y="42" width="114" height="84" rx="34" fill="url(#tikoWhite)" stroke="#DDD6FE" stroke-width="2"/>
+              <!-- Visor -->
+              <rect x="61" y="56" width="88" height="56" rx="22" fill="#0F172A"/>
+              <!-- Happy Eyes & Smile -->
+              <path d="M77 82 Q85 71 93 82" fill="none" stroke="#22D3EE" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M117 82 Q125 71 133 82" fill="none" stroke="#22D3EE" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M97 95 Q105 103 113 95" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Left Arm -->
+              <rect x="44" y="138" width="20" height="44" rx="10" transform="rotate(14 54 148)" fill="url(#tikoWhite)" stroke="#DDD6FE" stroke-width="1.5"/>
+              <!-- Right Arm Pointing to Whiteboard -->
+              <rect x="148" y="128" width="46" height="20" rx="10" transform="rotate(-16 154 138)" fill="url(#tikoWhite)" stroke="#DDD6FE" stroke-width="1.5"/>
+              <circle cx="195" cy="127" r="9" fill="#C4B5FD"/>
+              <!-- Torso -->
+              <rect x="64" y="130" width="82" height="62" rx="26" fill="url(#tikoWhite)" stroke="#DDD6FE" stroke-width="2"/>
+              <circle cx="105" cy="160" r="14" fill="#DDD6FE"/>
+              <circle cx="105" cy="160" r="8" fill="url(#tikoPurple)"/>
+              <!-- Feet -->
+              <rect x="74" y="188" width="24" height="26" rx="12" fill="url(#tikoPurple)"/>
+              <rect x="112" y="188" width="24" height="26" rx="12" fill="url(#tikoPurple)"/>
+            </g>
+          </svg>
+
+          <!-- Mini Binary Search Whiteboard Illustration -->
+          <div class="hero-mini-board">
+            <div class="mini-board-title">Binary Search</div>
+            <svg viewBox="0 0 140 90" width="140" height="90" aria-hidden="true">
+              <line x1="70" y1="18" x2="40" y2="48" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="70" y1="18" x2="100" y2="48" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="40" y1="48" x2="22" y2="75" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="40" y1="48" x2="56" y2="75" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="100" y1="48" x2="84" y2="75" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="100" y1="48" x2="118" y2="75" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="70" cy="18" r="9" fill="#F97316"/>
+              <circle cx="40" cy="48" r="8" fill="#A78BFA"/>
+              <circle cx="100" cy="48" r="8" fill="#A78BFA"/>
+              <circle cx="22" cy="75" r="7" fill="#C4B5FD"/>
+              <circle cx="56" cy="75" r="7" fill="#C4B5FD"/>
+              <circle cx="84" cy="75" r="7" fill="#C4B5FD"/>
+              <circle cx="118" cy="75" r="7" fill="#C4B5FD"/>
+            </svg>
+            <div class="mini-board-markers">
+              <span class="marker-purple"></span>
+              <span class="marker-orange"></span>
+            </div>
+          </div>
+
+          <div class="meet-tiko-pill">
+            <span class="meet-dot"></span>
+            <strong>Meet Tiko</strong> <span>Your AI mentor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach-section" class="approach-section">
+      <p class="section-eyebrow">✦ THE THINKPATH APPROACH</p>
+      <h2 class="section-heading">More than just an answer.</h2>
+
+      <div class="approach-grid">
+        <article class="approach-card card-lavender">
+          <div class="approach-head">
+            <span class="approach-icon icon-lavender" aria-hidden="true">🧠</span>
+            <h3>Understand</h3>
+          </div>
+          <p>Tiko listens to your reasoning to uncover how you think, not just what you answer.</p>
+        </article>
+
+        <article class="approach-card card-sky">
+          <div class="approach-head">
+            <span class="approach-icon icon-sky" aria-hidden="true">🧭</span>
+            <h3>Guide</h3>
+          </div>
+          <p>Thoughtful hints help you find your own way, one discovery at a time.</p>
+        </article>
+
+        <article class="approach-card card-mint">
+          <div class="approach-head">
+            <span class="approach-icon icon-mint" aria-hidden="true">🌱</span>
+            <h3>Grow</h3>
+          </div>
+          <p>Turn every mistake into a learning moment and build confidence that lasts.</p>
+        </article>
+      </div>
+
+      <div class="studio-preview-card">
+        <div>
+          <span class="hero-pill">✨ AI Live Whiteboard</span>
+          <h3 class="preview-title">Watch Tiko animate algorithms step by step</h3>
+          <p class="preview-desc">Ask conceptual questions in English, Hindi, or Hinglish and see Binary Search, Linear Search, Sorting, Stack, and Queue come alive.</p>
+        </div>
+        <button id="preview-studio-btn" type="button" class="btn btn-primary">Try Learn with Tiko →</button>
+      </div>
+    </section>
+
+    <section id="journey-section" class="journey-overview-card">
+      <p class="section-eyebrow">↳ YOUR LEARNING JOURNEY</p>
+      <div class="journey-steps-row">
+        <div class="journey-step">
+          <span class="journey-step-icon icon-lavender" aria-hidden="true">1</span>
+          <div>
+            <strong>Explore</strong>
+            <span>Share your thinking</span>
+          </div>
+        </div>
+        <div class="journey-connector" aria-hidden="true"></div>
+        <div class="journey-step">
+          <span class="journey-step-icon icon-sky" aria-hidden="true">2</span>
+          <div>
+            <strong>Refine</strong>
+            <span>Build on feedback</span>
+          </div>
+        </div>
+        <div class="journey-connector" aria-hidden="true"></div>
+        <div class="journey-step">
+          <span class="journey-step-icon icon-mint" aria-hidden="true">3</span>
+          <div>
+            <strong>Demonstrate</strong>
+            <span>Show what you know</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Transformation Report moved to dedicated Learning Journey Dashboard -->
+    </section>
+  </main>
+
+  <!-- ==================== CLASSROOM VIEW ==================== -->
+  <main id="classroom-view" class="classroom-view" hidden>
+    <!-- Classroom Status Ribbon -->
+    <div class="classroom-ribbon">
+      <div class="step-pills" aria-label="Learning stages">
+        <span id="stage-explore" class="stage-pill is-current">1. Explore</span>
+        <span class="stage-sep" aria-hidden="true">—</span>
+        <span id="stage-refine" class="stage-pill">2. Refine</span>
+        <span class="stage-sep" aria-hidden="true">—</span>
+        <span id="stage-demonstrate" class="stage-pill">3. Demonstrate</span>
+      </div>
+
+      <div class="counter-pills">
+        <span class="counter-pill">Turns <strong id="turns-value" class="mono">0/3</strong></span>
+        <span class="counter-pill">Hints <strong id="hints-value" class="mono">0/2</strong></span>
+        <span class="counter-pill">Clarif <strong id="clarify-value" class="mono">0/1</strong></span>
+      </div>
+    </div>
+
+    <div class="classroom-grid">
+      <!-- LEFT / MAIN COLUMN: Digital Whiteboard + Reasoning Notebook + Completion -->
+      <div class="classroom-main">
+        <!-- Interactive Digital Whiteboard -->
+        <section class="whiteboard-card" aria-labelledby="wb-heading">
+          <div class="wb-header">
+            <div>
+              <p class="wb-eyebrow">● Interactive Digital Whiteboard · Binary Search</p>
+              <h1 id="wb-heading" class="wb-title">Find the Hidden Target</h1>
+            </div>
+            <div class="wb-header-actions">
+              <button id="lab-toggle-btn" type="button" class="btn btn-secondary btn-xs" aria-pressed="false">
+                Try It Yourself
+              </button>
+              <span class="target-pill">Target <strong class="mono">31</strong></span>
+            </div>
+          </div>
+
+          <div class="wb-board">
+            <div class="wb-board-meta">
+              <span id="wb-board-caption">Sorted Array · Neutral before authorized tutoring feedback</span>
+              <span class="mono">length = 9</span>
+            </div>
+
+            <div id="whiteboard-array" class="wb-array-grid" aria-label="Sorted array of 9 integers">
+              <!-- Rendered neutrally; pointers/eliminations ONLY when authorized -->
+            </div>
+
+            <!-- Visual Thinking Lab Controls (optional student scratchpad) -->
+            <div id="thinking-lab-bar" class="thinking-lab-bar" hidden>
+              <div id="lab-guide-banner" class="lab-guide-banner">
+                <span class="lab-guide-arrow" aria-hidden="true">↓</span>
+                <span id="lab-guide-text">Step 1: Choose <strong>Set low</strong> and click an array index to mark your starting boundary.</span>
+              </div>
+              <div class="lab-tools" role="group" aria-label="Manual pointer tools">
+                <button type="button" class="lab-tool-btn is-active" data-tool="low">Set low</button>
+                <button type="button" class="lab-tool-btn" data-tool="mid">Set mid</button>
+                <button type="button" class="lab-tool-btn" data-tool="high">Set high</button>
+                <button type="button" class="lab-tool-btn" data-tool="discard">Mark Discarded</button>
+              </div>
+              <div class="lab-actions">
+                <button id="lab-record-btn" type="button" class="btn btn-secondary btn-xs">Record Step</button>
+                <button id="lab-undo-btn" type="button" class="btn btn-ghost btn-xs">Undo</button>
+                <button id="lab-reset-btn" type="button" class="btn btn-ghost btn-xs">Reset Lab</button>
+                <button id="lab-to-notebook-btn" type="button" class="btn btn-primary btn-xs">Add to Notebook</button>
+              </div>
+              <ol id="lab-recorded-list" class="lab-recorded-list"></ol>
+            </div>
+          </div>
+
+          <!-- Pointer / Walkthrough Status Bar -->
+          <div id="pointer-status-box" class="pointer-status-box">
+            <div id="pointer-locked-msg" class="pointer-locked-msg">
+              <span aria-hidden="true">🔒</span>
+              <span>Pointer animations (<code>low</code> / <code>mid</code> / <code>high</code>) remain locked until the solution is authorized—never spoiling the answer early.</span>
+            </div>
+            <div class="pointer-chips">
+              <span class="pointer-chip mono">low: <strong id="ptr-low">—</strong></span>
+              <span class="pointer-chip mono">mid: <strong id="ptr-mid">—</strong></span>
+              <span class="pointer-chip mono">high: <strong id="ptr-high">—</strong></span>
+            </div>
+            <div id="walkthrough-controls-wrap" class="walkthrough-controls-wrap" hidden>
+              <p id="walkthrough-step-desc" class="walkthrough-step-desc"></p>
+              <div class="walkthrough-btns">
+                <button id="wt-prev-btn" type="button" class="btn btn-secondary btn-xs">Previous</button>
+                <button id="wt-next-btn" type="button" class="btn btn-secondary btn-xs">Next</button>
+                <button id="wt-replay-btn" type="button" class="btn btn-ghost btn-xs">Replay</button>
+                <span id="walkthrough-step-counter" class="mono wt-counter">Step 1 / 3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Requirements & Collapsible Official Concept Card -->
+          <div class="wb-references">
+            <details class="wb-accordion">
+              <summary>Required Reasoning Checklist (6 items)</summary>
+              <ul class="requirements-list">
+                <li>Initial <code>low</code> and <code>high</code> boundaries</li>
+                <li>Middle index (<code>mid</code>) and element during each iteration</li>
+                <li>Comparisons between <code>arr[mid]</code> and target <code>31</code></li>
+                <li>Changes to search boundaries (<code>low</code> / <code>high</code>)</li>
+                <li>Final index of the target</li>
+                <li>Number of middle elements inspected</li>
+              </ul>
+            </details>
+
+            <details id="concept-accordion" class="wb-accordion">
+              <summary>Official Concept Card (14 principles)</summary>
+              <ul class="concept-list">
+                <li>Binary Search works on a sorted collection.</li>
+                <li>The array is sorted in ascending order.</li>
+                <li>Initialize <code>low</code> to the first index and <code>high</code> to the last index.</li>
+                <li><code>mid = floor((low + high) / 2)</code>.</li>
+                <li>If the middle element equals the target, the element is found.</li>
+                <li>If the middle element is smaller than the target, update <code>low = mid + 1</code>.</li>
+                <li>If the middle element is greater than the target, update <code>high = mid - 1</code>.</li>
+                <li>Repeat while <code>low &lt;= high</code>.</li>
+                <li>If <code>low &gt; high</code>, the target is absent.</li>
+                <li>Indexing starts from zero.</li>
+                <li>Each iteration eliminates approximately half of the remaining range.</li>
+                <li>Time complexity: <code>O(log n)</code>.</li>
+                <li>Iterative auxiliary space complexity: <code>O(1)</code>.</li>
+                <li>All elements are distinct.</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <!-- Student Reasoning Notebook -->
+        <section id="notebook-card" class="notebook-card" aria-labelledby="notebook-heading">
+          <div class="notebook-header">
+            <div class="learner-presence">
+              <span class="learner-avatar" aria-hidden="true">You</span>
+              <h2 id="notebook-heading" class="notebook-title">Your Reasoning Notebook</h2>
+            </div>
+            <span class="notebook-hint">Explain initial bounds, midpoints &amp; updates</span>
+          </div>
+
+          <div id="fallback-banner" class="fallback-banner" role="alert" hidden>
+            <strong>Fallback mode (AI unavailable):</strong> The rule-based tutor is active because the AI provider could not be reached. All turn and hint rules still apply.
+          </div>
+
+          <div id="network-banner" class="error-banner" role="alert" hidden></div>
+
+          <form id="reasoning-form" novalidate>
+            <label for="reasoning-input" class="sr-only">Your Binary Search reasoning trace</label>
+            <textarea
+              id="reasoning-input"
+              class="notebook-textarea"
+              rows="4"
+              placeholder="Walk me through your thinking step by step... (e.g., How do you set low, high, and pick your first midpoint?)"
+            ></textarea>
+
+            <div class="notebook-footer">
+              <button id="attempts-toggle-btn" type="button" class="attempts-toggle" aria-expanded="false" aria-controls="attempts-drawer">
+                › Previous Attempts (<span id="attempts-count">0</span>)
+              </button>
+
+              <div class="notebook-actions">
+                <button id="mic-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="false" title="Dictate reasoning with microphone">
+                  🎤 Voice Input
+                </button>
+                <button id="show-solution-btn" type="button" class="btn btn-secondary">
+                  Show Solution
+                </button>
+                <button id="submit-btn" type="submit" class="btn btn-primary">
+                  Submit Reasoning
+                </button>
+              </div>
+            </div>
+            <p id="mic-status-note" class="mic-status-note">
+              Browser speech recognition may use an external browser-provider service. Audio is not stored.
+            </p>
+          </form>
+
+          <div id="attempts-drawer" class="attempts-drawer" hidden>
+            <ol id="attempts-list" class="attempts-list">
+              <li class="attempts-empty">No attempts submitted yet.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Final Understanding Report (light theme, hidden until completed) -->
+        <section id="report-card" class="report-card" hidden aria-live="polite">
+          <div class="report-header">
+            <div id="report-icon" class="report-icon" aria-hidden="true">★</div>
+            <div>
+              <p class="report-eyebrow">Understanding Assessment</p>
+              <h2 id="report-label" class="report-label"></h2>
+            </div>
+            <span class="report-done-pill">Session Completed</span>
+          </div>
+
+          <p id="report-summary" class="report-summary"></p>
+          <p id="report-metrics" class="report-metrics mono"></p>
+
+          <div class="next-step-box">
+            <span class="next-step-title">Recommended Next Step</span>
+            <p id="report-next-step" class="next-step-text"></p>
+          </div>
+
+          <!-- AI Misconception Map (visible only after completion) -->
+          <div id="misconception-map-section" class="misconception-map-section" hidden>
+            <h3 class="map-heading">Evidence-Based Concept Map</h3>
+            <div id="misconception-map-grid" class="misconception-map-grid"></div>
+          </div>
+
+          <div class="report-cta-row">
+            <button id="report-studio-btn" type="button" class="btn btn-secondary">
+              Continue Learning with Tiko
+            </button>
+            <button id="report-reset-btn" type="button" class="btn btn-primary">
+              Start New Run
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Virtual Teacher Tiko -->
+      <aside class="tiko-panel" aria-label="Virtual Teacher Tiko">
+        <div class="tiko-speech-bubble" aria-live="polite">
+          <div class="bubble-top">
+            <div class="bubble-identity">
+              <strong>Tiko</strong>
+              <span id="tiko-state-badge" class="tiko-state-badge">Welcoming</span>
+              <span id="tiko-msg-tag" class="tiko-msg-tag" hidden></span>
+            </div>
+            <button id="speak-btn" type="button" class="btn btn-secondary btn-xs" title="Read Tiko's message aloud">
+              ▶ Speak
+            </button>
+          </div>
+          <p id="tiko-speech-text" class="bubble-text">
+            "Every great solution begins with a thought. Explain how you would find 31 on the whiteboard, and I'll guide your reasoning."
+          </p>
+        </div>
+
+        <!-- Full-body, borderless layered SVG Tiko (matches Welcome mascot) -->
+        <div id="tiko-figure" class="tiko-figure state-welcoming" aria-hidden="true">
+          <svg class="tiko-classroom-svg" viewBox="0 0 240 280">
+            <defs>
+              <linearGradient id="tikoBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#EDE9FE"/>
+              </linearGradient>
+              <linearGradient id="tikoAccentGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <filter id="tikoShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#7C3AED" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+
+            <!-- Floor glow -->
+            <ellipse class="tiko-floor-shadow" cx="120" cy="260" rx="58" ry="11" fill="#DDD6FE" opacity="0.8"/>
+
+            <g class="tiko-rig" filter="url(#tikoShadow)">
+              <!-- Antenna -->
+              <g class="tiko-antenna">
+                <line x1="120" y1="42" x2="120" y2="20" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>
+                <circle class="tiko-antenna-orb" cx="120" cy="14" r="8" fill="url(#tikoAccentGrad)"/>
+              </g>
+
+              <!-- Head group -->
+              <g class="tiko-head">
+                <path d="M56 96 C56 40, 184 40, 184 96" fill="none" stroke="url(#tikoAccentGrad)" stroke-width="11" stroke-linecap="round"/>
+                <rect x="40" y="78" width="22" height="42" rx="11" fill="url(#tikoAccentGrad)"/>
+                <rect x="178" y="78" width="22" height="42" rx="11" fill="url(#tikoAccentGrad)"/>
+
+                <rect x="56" y="48" width="128" height="94" rx="38" fill="url(#tikoBodyGrad)" stroke="#DDD6FE" stroke-width="2"/>
+                <rect x="70" y="64" width="100" height="62" rx="24" fill="#0F172A"/>
+
+                <!-- Eyes (default happy arcs) -->
+                <g class="tiko-eyes-happy">
+                  <path d="M88 92 Q97 80 106 92" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M134 92 Q143 80 152 92" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <!-- Eyes (thinking dots) -->
+                <g class="tiko-eyes-thinking">
+                  <circle cx="95" cy="92" r="5" fill="#22D3EE"/>
+                  <circle cx="120" cy="92" r="5" fill="#A78BFA"/>
+                  <circle cx="145" cy="92" r="5" fill="#22D3EE"/>
+                </g>
+                <!-- Mouth -->
+                <path class="tiko-mouth" d="M110 107 Q120 116 130 107" fill="none" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Left Arm (points toward whiteboard on left!) -->
+              <g class="tiko-arm-left">
+                <rect x="26" y="146" width="44" height="22" rx="11" fill="url(#tikoBodyGrad)" stroke="#DDD6FE" stroke-width="1.5"/>
+                <circle cx="26" cy="157" r="10" fill="#C4B5FD"/>
+              </g>
+
+              <!-- Right Arm -->
+              <g class="tiko-arm-right">
+                <rect x="170" y="152" width="22" height="48" rx="11" fill="url(#tikoBodyGrad)" stroke="#DDD6FE" stroke-width="1.5"/>
+                <circle cx="181" cy="198" r="10" fill="#C4B5FD"/>
+              </g>
+
+              <!-- Torso -->
+              <rect x="74" y="146" width="92" height="72" rx="30" fill="url(#tikoBodyGrad)" stroke="#DDD6FE" stroke-width="2"/>
+              <circle cx="120" cy="182" r="16" fill="#DDD6FE"/>
+              <circle class="tiko-chest-core" cx="120" cy="182" r="9" fill="url(#tikoAccentGrad)"/>
+
+              <!-- Feet -->
+              <rect x="86" y="214" width="26" height="30" rx="13" fill="url(#tikoAccentGrad)"/>
+              <rect x="128" y="214" width="26" height="30" rx="13" fill="url(#tikoAccentGrad)"/>
+            </g>
+          </svg>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== DEDICATED LEARNING JOURNEY DASHBOARD ==================== -->
+  <main id="journey-view" class="journey-view" hidden>
+    <div class="journey-dash-header">
+      <div>
+        <p class="section-eyebrow">↳ LEARNING JOURNEY DASHBOARD</p>
+        <h1 class="journey-dash-title">Your Binary Search Progress</h1>
+      </div>
+      <div class="journey-dash-actions">
+        <button id="journey-back-btn" type="button" class="btn btn-secondary">Return to Classroom</button>
+        <button id="journey-reset-btn" type="button" class="btn btn-primary">Start New Run</button>
+      </div>
+    </div>
+
+    <div id="journey-in-progress" class="journey-empty-card">
+      <h2>Session In Progress</h2>
+      <p id="journey-progress-text">Complete your Binary Search reasoning session in the classroom to unlock your full Learning Journey report.</p>
+      <button id="journey-resume-btn" type="button" class="btn btn-primary">Return to Classroom</button>
+    </div>
+
+    <div id="journey-dashboard-content" class="journey-dashboard-content" hidden>
+      <!-- Prominent Final Assessment -->
+      <section class="journey-hero-card">
+        <div class="journey-hero-top">
+          <div id="jd-icon" class="report-icon" aria-hidden="true">★</div>
+          <div>
+            <p class="report-eyebrow">Final Understanding Assessment</p>
+            <h2 id="jd-label" class="jd-label"></h2>
+          </div>
+          <div class="jd-metrics">
+            <span class="counter-pill">Turns <strong id="jd-turns" class="mono">0/3</strong></span>
+            <span class="counter-pill">Hints <strong id="jd-hints" class="mono">0/2</strong></span>
+          </div>
+        </div>
+        <p id="jd-summary" class="jd-summary"></p>
+      </section>
+
+      <!-- Before-and-After Comparison (only when actual improvement occurred) -->
+      <section id="jd-comparison-card" class="journey-card" hidden>
+        <h3 class="journey-card-title">Before &amp; After Reasoning Comparison</h3>
+        <div class="comparison-grid">
+          <div class="comparison-col">
+            <span class="comparison-tag">Initial Attempt</span>
+            <p id="jd-before-text" class="comparison-text"></p>
+          </div>
+          <div class="comparison-col comparison-after">
+            <span class="comparison-tag">Revised Reasoning</span>
+            <p id="jd-after-text" class="comparison-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="journey-two-col">
+        <!-- Evidence-Based AI Misconception Map -->
+        <section class="journey-card">
+          <h3 class="journey-card-title">Evidence-Based Concept Map</h3>
+          <div id="jd-concept-map" class="misconception-map-grid"></div>
+        </section>
+
+        <!-- Visual Timeline -->
+        <section class="journey-card">
+          <h3 class="journey-card-title">Attempt &amp; Guidance Timeline</h3>
+          <ol id="jd-timeline" class="transformation-timeline"></ol>
+        </section>
+      </div>
+
+      <!-- Exactly One Personalized Next-Step Recommendation -->
+      <section class="next-step-box jd-next-step">
+        <span class="next-step-title">Recommended Next Step</span>
+        <p id="jd-next-step" class="next-step-text"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== AI LEARNING STUDIO VIEW ==================== -->
+  <main id="studio-view" class="studio-view" hidden>
+    <div class="studio-header">
+      <div>
+        <p class="section-eyebrow">✦ CONVERSATIONAL AI MENTORSHIP</p>
+        <h1 class="journey-dash-title">AI Learning Studio</h1>
+      </div>
+      <div class="studio-controls">
+        <label for="studio-lang-select" class="sr-only">Language</label>
+        <select id="studio-lang-select" class="studio-select">
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Hinglish">Hinglish</option>
+        </select>
+        <button id="studio-clear-btn" type="button" class="btn btn-secondary btn-sm">Clear Studio</button>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <section class="studio-main">
+        <!-- Dynamic AI Live Whiteboard -->
+        <div id="studio-whiteboard" class="whiteboard-card" hidden>
+          <div class="wb-header">
+            <h2 id="studio-wb-title" class="notebook-title">AI Live Whiteboard</h2>
+            <span id="studio-mode-badge" class="topic-badge">Concept</span>
+          </div>
+          <div id="studio-wb-array" class="wb-array-grid"></div>
+          <p id="studio-wb-caption" class="wb-board-meta"></p>
+          <div class="walkthrough-btns">
+            <button id="studio-play-btn" type="button" class="btn btn-primary btn-xs">Play</button>
+            <button id="studio-pause-btn" type="button" class="btn btn-secondary btn-xs">Pause</button>
+            <button id="studio-prev-btn" type="button" class="btn btn-secondary btn-xs">Previous</button>
+            <button id="studio-next-btn" type="button" class="btn btn-secondary btn-xs">Next</button>
+            <button id="studio-replay-btn" type="button" class="btn btn-ghost btn-xs">Replay</button>
+            <select id="studio-speed-select" class="studio-select" aria-label="Animation speed">
+              <option value="2400">0.75x</option>
+              <option value="1600" selected>1x</option>
+              <option value="950">1.5x</option>
+            </select>
+            <span id="studio-step-counter" class="mono wt-counter">Step 1 / 1</span>
+          </div>
+        </div>
+
+        <!-- Structured Code Example -->
+        <div id="studio-code-card" class="notebook-card" hidden>
+          <h2 class="notebook-title">Code Example</h2>
+          <pre class="studio-code-block"><code id="studio-code-content"></code></pre>
+        </div>
+
+        <!-- Conversation History -->
+        <div class="notebook-card">
+          <h2 class="notebook-title">Conversation with Tiko</h2>
+          <div class="suggested-prompts" aria-label="Suggested questions">
+            <button type="button" class="prompt-chip" data-prompt="Teach me Binary Search visually.">Teach me Binary Search visually.</button>
+            <button type="button" class="prompt-chip" data-prompt="Explain using a real-life example.">Explain using a real-life example.</button>
+            <button type="button" class="prompt-chip" data-prompt="Teach me in Hinglish.">Teach me in Hinglish.</button>
+            <button type="button" class="prompt-chip" data-prompt="Show me an animated algorithm.">Show me an animated algorithm.</button>
+          </div>
+          <div id="studio-chat-log" class="studio-chat-log" aria-live="polite"></div>
+          <form id="studio-form" class="studio-form">
+            <label for="studio-input" class="sr-only">Ask Tiko anything about algorithms or Binary Search</label>
+            <textarea
+              id="studio-input"
+              class="notebook-textarea"
+              rows="3"
+              placeholder="Ask Tiko a conceptual question (e.g., 'What is Binary Search?', 'Explain mid with an analogy', or ask in Hindi/Hinglish)..."
+            ></textarea>
+            <div class="notebook-footer">
+              <span class="notebook-hint">Open-ended exploration — separate from the 3-turn Guided Classroom</span>
+              <button id="studio-submit-btn" type="submit" class="btn btn-primary">Ask Tiko</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Neutral Confirmation Modal for Show Solution -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Reveal Reference Solution?</h3>
+      <p class="modal-body">
+        Showing the solution ends this run immediately and records your assessment as <strong>Getting Started</strong>. Are you sure you want to stop and view the solution?
+      </p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" type="button" class="btn btn-secondary">Keep Thinking</button>
+        <button id="modal-confirm-btn" type="button" class="btn btn-warning">Show Solution</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
